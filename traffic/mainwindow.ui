@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1200</width><height>850</height></rect></property>
+  <property name="windowTitle"><string>交通标识检测系统 - 终极满分版</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="tab_annotation">
+       <attribute name="title"><string>图像标注</string></attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_main">
+        <item>
+         <widget class="QListWidget" name="listImages">
+          <property name="maximumWidth"><number>220</number></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout">
+            <item><widget class="QPushButton" name="btnOpenFolder"><property name="text"><string>打开文件夹</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnPrev"><property name="text"><string>上一张</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnNext"><property name="text"><string>下一张</string></property></widget></item>
+            <item><widget class="QLabel" name="labelProgress"><property name="text"><string> 0 / 0 </string></property></widget></item>
+            <item><widget class="QLabel" name="labelClass"><property name="text"><string>类别:</string></property></widget></item>
+            <item><widget class="QComboBox" name="comboClass"><property name="minimumWidth"><number>80</number></property></widget></item>
+            <item><widget class="QToolButton" name="btnAddClass"><property name="text"><string>+</string></property></widget></item>
+            <item><widget class="QToolButton" name="btnDelClass"><property name="text"><string>-</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnSaveLabel"><property name="text"><string>保存标签(自动下一张)</string></property><property name="styleSheet"><string>background-color: #2196F3; color: white; font-weight: bold;</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnUndo"><property name="text"><string>撤销 (Ctrl+Z)</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnRedo"><property name="text"><string>重做</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnExportDataset"><property name="text"><string>导出数据集</string></property><property name="styleSheet"><string>background-color: #9C27B0; color: white;</string></property></widget></item>
+            <item><spacer name="hSpacer1"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QGraphicsView" name="graphicsView">
+            <property name="dragMode"><enum>QGraphicsView::NoDrag</enum></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_train">
+       <attribute name="title"><string>模型训练</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <layout class="QFormLayout" name="formLayout">
+          <item row="0" column="0"><widget class="QLabel"><property name="text"><string>源数据目录:</string></property></widget></item>
+          <item row="0" column="1">
+           <layout class="QHBoxLayout">
+            <item><widget class="QLineEdit" name="editDataYaml"><property name="text"><string>D:/traffic/dataset</string></property></widget></item>
+            <item><widget class="QPushButton" name="btnBrowseYaml"><property name="text"><string>浏览目录</string></property></widget></item>
+           </layout>
+          </item>
+          <item row="1" column="0"><widget class="QLabel"><property name="text"><string>训练轮数 (Epochs):</string></property></widget></item>
+          <item row="1" column="1"><widget class="QSpinBox" name="spinEpochs"><property name="value"><number>10</number></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel"><property name="text"><string>批次大小 (Batch):</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="spinBatch"><property name="value"><number>8</number></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel"><property name="text"><string>验证集比例 (%):</string></property></widget></item>
+          <item row="3" column="1"><widget class="QSpinBox" name="spinValSplit"><property name="value"><number>20</number></property><property name="maximum"><number>50</number></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QPushButton" name="btnStartTrain"><property name="text"><string>自动划分数据集并开始训练</string></property><property name="styleSheet"><string>background-color: #4CAF50; color: white; font-weight: bold; padding: 8px;</string></property></widget></item>
+        <item>
+         <layout class="QHBoxLayout" name="trainLayoutBottom">
+          <item><widget class="QTextEdit" name="textOutput"><property name="readOnly"><bool>true</bool></property></widget></item>
+          <item><widget class="QGraphicsView" name="graphicsViewChart"><property name="minimumWidth"><number>400</number></property><property name="toolTip"><string>训练完成后自动显示性能折线图</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_inference">
+       <attribute name="title"><string>量化与推理</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <widget class="QGroupBox" name="groupQuant">
+          <property name="title"><string>模型量化 (PTQ)</string></property>
+          <layout class="QFormLayout">
+           <item row="0" column="0"><widget class="QLabel"><property name="text"><string>待量化模型 (.pt):</string></property></widget></item>
+           <item row="0" column="1">
+            <layout class="QHBoxLayout">
+             <item><widget class="QLineEdit" name="editPtPath"><property name="text"><string>D:/traffic/traffic/runs/traffic_train/weights/best.pt</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnBrowsePt"><property name="text"><string>浏览</string></property></widget></item>
+            </layout>
+           </item>
+           <item row="1" column="0"><widget class="QLabel"><property name="text"><string>量化类型:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QComboBox" name="comboQuantType"/></item>
+           <item row="2" column="1"><widget class="QPushButton" name="btnStartQuant"><property name="text"><string>开始量化</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupInference">
+          <property name="title"><string>目标检测推理</string></property>
+          <layout class="QVBoxLayout">
+           <item>
+            <layout class="QFormLayout">
+             <item row="0" column="0"><widget class="QLabel"><property name="text"><string>推理模型 (.onnx):</string></property></widget></item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout">
+               <item><widget class="QLineEdit" name="editInferenceModel"/></item>
+               <item><widget class="QPushButton" name="btnBrowseOnnx"><property name="text"><string>浏览</string></property></widget></item>
+              </layout>
+             </item>
+             <item row="1" column="0"><widget class="QLabel"><property name="text"><string>测试图片:</string></property></widget></item>
+             <item row="1" column="1">
+              <layout class="QHBoxLayout">
+               <item><widget class="QLineEdit" name="editTestImg"/></item>
+               <item><widget class="QPushButton" name="btnBrowseTestImg"><property name="text"><string>浏览</string></property></widget></item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+           <item><widget class="QPushButton" name="btnRunInference"><property name="text"><string>启动推理检测</string></property><property name="styleSheet"><string>background-color: #FF9800; color: white; font-weight: bold;</string></property></widget></item>
+           <item><widget class="QGraphicsView" name="graphicsViewInference"><property name="minimumSize"><size><width>0</width><height>250</height></size></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_history">
+       <attribute name="title"><string>数据库概览</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item><widget class="QLabel"><property name="text"><string>推理检测历史 (detect_history)</string></property><property name="styleSheet"><string>font-weight: bold;</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="btnRefreshHistory"><property name="text"><string>刷新数据库</string></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QTableView" name="tableViewHistory"><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
+        <item><widget class="QLabel"><property name="text"><string>模型训练历史 (train_history)</string></property><property name="styleSheet"><string>font-weight: bold; margin-top:10px;</string></property></widget></item>
+        <item><widget class="QTableView" name="tableViewTrainHistory"><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"><property name="geometry"><rect><x>0</x><y>0</y><width>1200</width><height>22</height></rect></property></widget>
+  <widget class="QToolBar" name="toolBar"><property name="windowTitle"><string>主工具栏</string></property><attribute name="toolBarArea"><enum>TopToolBarArea</enum></attribute></widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
